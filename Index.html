@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#102b46">
+<title>Grade 10 History | Unit 2 Study Hub</title>
+<style>
+:root{
+ --navy:#102b46;--navy2:#173d60;--teal:#087f8c;--teal2:#0aa0a0;
+ --gold:#f2bd57;--ink:#1d2b3a;--muted:#65758a;--paper:#f4f7fb;
+ --white:#fff;--line:#e3eaf1;--green:#16845b;--red:#c64d4d;
+ --shadow:0 14px 38px rgba(16,43,70,.09);--radius:20px;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;line-height:1.6}
+button{font:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:3px solid #f2bd57;outline-offset:3px}
+.shell{max-width:1160px;margin:auto;padding:0 22px}
+.topbar{position:sticky;top:0;z-index:20;background:rgba(16,43,70,.96);backdrop-filter:blur(12px);color:white;border-bottom:1px solid rgba(255,255,255,.12)}
+.topbar-inner{height:68px;display:flex;align-items:center;justify-content:space-between;gap:14px}
+.brand{display:flex;align-items:center;gap:11px;font-weight:800;letter-spacing:.02em}
+.brand-mark{width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,var(--gold),#ffe1a0);color:var(--navy);display:grid;place-items:center;font-weight:950}
+.brand small{display:block;color:#b8cadb;font-size:11px;font-weight:600;letter-spacing:.12em}
+.top-actions{display:flex;gap:9px;align-items:center}
+.top-btn{border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.08);color:#fff;padding:8px 12px;border-radius:11px;font-weight:700}
+.top-btn:hover{background:rgba(255,255,255,.16)}
+main{min-height:calc(100vh - 68px)}
+.welcome{min-height:calc(100vh - 68px);display:grid;align-items:center;padding:48px 0;background:
+ radial-gradient(circle at 85% 12%,rgba(10,160,160,.16),transparent 27%),
+ radial-gradient(circle at 12% 90%,rgba(242,189,87,.18),transparent 28%),var(--paper)}
+.hero{display:grid;grid-template-columns:1.15fr .85fr;gap:34px;align-items:center}
+.eyebrow{display:inline-flex;gap:8px;align-items:center;background:#e5f3f3;color:#08717b;padding:7px 12px;border-radius:99px;font-weight:800;font-size:12px;letter-spacing:.09em;text-transform:uppercase}
+h1{font-size:clamp(38px,5vw,64px);line-height:1.06;letter-spacing:-.045em;color:var(--navy);margin:18px 0}
+.hero p{font-size:17px;color:#566a7d;max-width:620px}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.primary{border:0;background:linear-gradient(135deg,var(--teal),#0a9e9c);color:#fff;padding:14px 21px;border-radius:14px;font-weight:850;box-shadow:0 10px 22px rgba(8,127,140,.22)}
+.primary:hover{transform:translateY(-1px);filter:brightness(1.05)}
+.secondary{border:1px solid #cbd8e4;background:#fff;color:var(--navy);padding:13px 18px;border-radius:14px;font-weight:800}
+.hero-art{min-height:380px;border-radius:30px;background:linear-gradient(145deg,#153a5a,#087f8c);padding:28px;color:white;box-shadow:var(--shadow);position:relative;overflow:hidden}
+.hero-art:before,.hero-art:after{content:"";position:absolute;border:1px solid rgba(255,255,255,.16);border-radius:50%}
+.hero-art:before{width:320px;height:320px;right:-110px;top:-100px}
+.hero-art:after{width:220px;height:220px;left:-80px;bottom:-90px}
+.globe{height:215px;display:grid;place-items:center;font-size:116px;filter:drop-shadow(0 16px 15px rgba(0,0,0,.2));position:relative;z-index:1}
+.art-label{position:relative;z-index:1;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.18);padding:16px;border-radius:17px}
+.art-label strong{display:block;font-size:20px}
+.art-label span{color:#d4e6ed;font-size:13px}
+.welcome-foot{margin-top:38px;display:flex;gap:18px;flex-wrap:wrap;color:#718196;font-size:13px;font-weight:650}
+.feature-mini{display:flex;gap:8px;align-items:center}
+.app{display:none;padding:28px 0 60px}
+.app-layout{display:grid;grid-template-columns:245px 1fr;gap:24px;align-items:start}
+.sidebar{position:sticky;top:88px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:14px;box-shadow:var(--shadow)}
+.side-title{padding:8px 10px 12px;color:#8493a4;font-size:11px;font-weight:900;letter-spacing:.12em;text-transform:uppercase}
+.nav-btn{width:100%;display:flex;align-items:center;gap:11px;text-align:left;border:0;background:transparent;color:#53677c;padding:11px 12px;border-radius:12px;font-weight:750;margin:2px 0}
+.nav-btn .ico{width:26px;text-align:center;font-size:18px}
+.nav-btn.active,.nav-btn:hover{background:#eaf5f5;color:#08717b}
+.sidebar-note{margin:14px 5px 4px;padding:13px;border-radius:13px;background:#fff6e5;color:#78551a;font-size:12px}
+.content{min-width:0}
+.page{display:none;animation:fade .22s ease}
+.page.active{display:block}
+@keyframes fade{from{opacity:.4;transform:translateY(5px)}to{opacity:1;transform:none}}
+.page-head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;margin:3px 0 22px}
+.kicker{font-size:12px;text-transform:uppercase;letter-spacing:.12em;color:var(--teal);font-weight:900}
+h2{font-size:clamp(26px,3vw,36px);line-height:1.15;color:var(--navy);margin:5px 0}
+.sub{color:var(--muted);margin:5px 0 0}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow)}
+.feature-card{display:flex;gap:15px;align-items:flex-start;min-height:145px;transition:.18s}
+.feature-card:hover{transform:translateY(-3px);border-color:#b6d9da}
+.feature-icon{flex:0 0 48px;height:48px;border-radius:15px;background:#e8f5f5;display:grid;place-items:center;font-size:24px}
+.feature-card h3{margin:0 0 5px;color:var(--navy);font-size:18px}
+.feature-card p{margin:0;color:var(--muted);font-size:13px}
+.card-action{margin-top:12px;color:var(--teal);font-size:13px;font-weight:900}
+.progress-card{margin:18px 0;background:linear-gradient(120deg,#123552,#087f8c);color:#fff;border:0}
+.progress-row{display:flex;justify-content:space-between;gap:10px;align-items:center}
+.progress-track{height:8px;background:rgba(255,255,255,.2);border-radius:99px;overflow:hidden;margin-top:12px}
+.progress-fill{height:100%;width:0;background:var(--gold);border-radius:99px;transition:width .3s}
+.section-list{display:grid;gap:13px}
+.topic-card{padding:0;overflow:hidden}
+.topic-top{padding:17px 19px;background:#f8fbfd;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:12px;align-items:center}
+.topic-top h3{margin:0;color:var(--navy);font-size:18px}
+.tag{font-size:11px;font-weight:900;padding:5px 9px;border-radius:99px;background:#e5f3f3;color:#08717b;white-space:nowrap}
+.topic-body{padding:18px 20px}
+.lang-block{margin-bottom:15px}
+.lang-title{font-size:11px;letter-spacing:.1em;text-transform:uppercase;font-weight:900;color:var(--teal);margin-bottom:5px}
+.lang-block p{margin:0;color:#35485c}
+.oromo{border-left:3px solid var(--gold);padding-left:13px}
+.exam-check{margin-top:12px;padding:11px 13px;background:#fff7e8;border-radius:11px;color:#79561c;font-size:13px}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:15px}
+.pill{border:1px solid #d4dfe8;background:white;color:#52677a;border-radius:99px;padding:8px 13px;font-size:13px;font-weight:800}
+.pill.active{background:var(--navy);color:white;border-color:var(--navy)}
+.question{margin-bottom:14px}
+.q-top{display:flex;justify-content:space-between;gap:10px;align-items:center;color:#8190a0;font-size:12px;font-weight:850}
+.question h3{font-size:17px;color:var(--navy);margin:9px 0 13px}
+.options{display:grid;gap:8px}
+.option{display:flex;gap:10px;align-items:flex-start;border:1px solid #dce5ed;border-radius:12px;padding:11px 12px;background:#fff;text-align:left;color:#34485c;width:100%}
+.option:hover{border-color:#8ac4c5;background:#f6fbfb}
+.option.selected{border-color:var(--teal);background:#edf8f7}
+.option.correct{border-color:#66b994;background:#edf9f2}
+.option.wrong{border-color:#e19a9a;background:#fff2f2}
+.letter{width:25px;height:25px;flex:0 0 25px;display:grid;place-items:center;border-radius:8px;background:#edf1f5;color:#53677c;font-weight:900;font-size:12px}
+.feedback{display:none;margin-top:10px;padding:11px 13px;border-radius:11px;font-size:13px}
+.feedback.show{display:block}
+.feedback.good{background:#eaf7ef;color:#176b48}
+.feedback.bad{background:#fff1f1;color:#9d3636}
+.action-row{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0}
+.small-btn{border:0;background:var(--navy);color:white;padding:10px 15px;border-radius:11px;font-weight:800}
+.small-btn.alt{background:#e9f2f5;color:var(--navy)}
+.score{font-size:14px;font-weight:850;color:var(--navy);padding:12px 14px;background:#edf5f7;border-radius:12px}
+.tf-item{display:flex;align-items:flex-start;justify-content:space-between;gap:15px;border-bottom:1px solid var(--line);padding:15px 0}
+.tf-item:last-child{border:0}
+.tf-statement{font-weight:700;color:#34485c}
+.tf-controls{display:flex;gap:7px;flex-shrink:0}
+.tf-controls button{border:1px solid #d6e0e8;background:#fff;border-radius:10px;padding:7px 11px;font-size:12px;font-weight:900;color:#52677a}
+.tf-controls button.chosen{background:var(--navy);color:white;border-color:var(--navy)}
+.short-item{margin-bottom:18px}
+.short-item label{display:block;font-weight:800;color:var(--navy);margin-bottom:8px}
+.short-item textarea{width:100%;min-height:78px;resize:vertical;border:1px solid #d5e0e9;border-radius:12px;padding:12px;font:inherit;color:var(--ink)}
+.model{display:none;margin-top:9px;padding:12px 14px;background:#eef7f7;border-left:3px solid var(--teal);border-radius:9px;color:#345367;font-size:14px}
+.model.show{display:block}
+.callout{background:#fff7e8;border:1px solid #f2dfb9;color:#78551a;border-radius:14px;padding:14px 16px;margin:15px 0;font-size:13px}
+.footer{margin-top:30px;text-align:center;color:#8795a4;font-size:12px}
+.hide{display:none!important}
+@media(max-width:850px){.hero{grid-template-columns:1fr}.hero-art{min-height:270px}.globe{height:140px;font-size:85px}.app-layout{grid-template-columns:1fr}.sidebar{position:static;display:flex;overflow:auto;gap:4px;padding:8px}.side-title,.sidebar-note{display:none}.nav-btn{white-space:nowrap;width:auto;margin:0}.nav-btn .ico{width:auto}.grid{grid-template-columns:1fr}}
+@media(max-width:520px){.shell{padding:0 14px}.topbar-inner{height:60px}.brand small{display:none}.top-btn{padding:7px 9px;font-size:12px}.welcome{padding:30px 0}.hero-art{min-height:235px;padding:20px}.app{padding-top:18px}.card{padding:16px}.page-head{display:block}.tf-item{display:block}.tf-controls{margin-top:9px}.feature-card{min-height:unset}}
+@media print{.topbar,.sidebar,.action-row,.top-actions,.footer{display:none!important}.app{display:block!important}.app-layout{display:block}.page{display:block!important;break-inside:avoid}.card{box-shadow:none;break-inside:avoid}.welcome{display:none!important}body{background:white}}
+</style>
+</head>
+<body>
+<header class="topbar">
+ <div class="shell topbar-inner">
+  <div class="brand"><div class="brand-mark">H</div><div>HISTORY STUDY HUB<small>GRADE 10 · UNIT 2</small></div></div>
+  <div class="top-actions"><button class="top-btn" onclick="window.print()">⎙ Print</button><button class="top-btn" id="homeBtn" onclick="goHome()">⌂ Home</button></div>
+ </div>
+</header>
+<main>
+<section class="welcome" id="welcome">
+ <div class="shell">
+  <div class="hero">
+   <div>
+    <span class="eyebrow">✦ Your personal revision space</span>
+    <h1>Africa and the<br><span style="color:var(--teal)">Colonial Experience</span></h1>
+    <p>Grade 10 History · Unit 2. Study the English textbook key points, understand them in Afaan Oromoo, and test your knowledge with instant feedback.</p>
+    <div class="hero-actions"><button class="primary" onclick="enterApp()">Start learning <span aria-hidden="true">→</span></button><button class="secondary" onclick="enterApp('quiz')">Go to practice</button></div>
+    <div class="welcome-foot"><span class="feature-mini">📘 English textbook terms</span><span class="feature-mini">🌍 Afaan Oromoo explanations</span><span class="feature-mini">✓ Self-marking practice</span></div>
+   </div>
+   <div class="hero-art"><div class="globe">🌍</div><div class="art-label"><strong>Learn · Understand · Practise</strong><span>2.3 Scramble for Africa · 2.4 Colonial Administration · 2.5 Resistance · 2.6 Impacts</span></div></div>
+  </div>
+ </div>
+</section>
+<section class="app" id="app">
+ <div class="shell app-layout">
+  <aside class="sidebar">
+   <div class="side-title">Study menu</div>
+   <button class="nav-btn active" data-page="dashboard" onclick="showPage('dashboard',this)"><span class="ico">▦</span> Dashboard</button>
+   <button class="nav-btn" data-page="notes" onclick="showPage('notes',this)"><span class="ico">📚</span> Bilingual notes</button>
+   <button class="nav-btn" data-page="mcq" onclick="showPage('mcq',this)"><span class="ico">☑</span> Multiple choice</button>
+   <button class="nav-btn" data-page="tf" onclick="showPage('tf',this)"><span class="ico">⚖</span> True / False</button>
+   <button class="nav-btn" data-page="short" onclick="showPage('short',this)"><span class="ico">✎</span> Short answers</button>
+   <button class="nav-btn" data-page="review" onclick="showPage('review',this)"><span class="ico">🎯</span> Exam checklist</button>
+   <div class="sidebar-note"><b>Study tip</b><br>Read the English key point first. Then use the Afaan Oromoo explanation to check your understanding.</div>
+  </aside>
+  <div class="content">
+   <section class="page active" id="page-dashboard">
+    <div class="page-head"><div><div class="kicker">Welcome back, student</div><h2>Your Unit 2 study space</h2><p class="sub">Choose a study card to begin. Each section opens only when you select it.</p></div></div>
+    <div class="grid">
+     <button class="card feature-card" onclick="showPage('notes')"><div class="feature-icon">📘</div><div><h3>Bilingual Notes</h3><p>English textbook key points with clear Afaan Oromoo explanations.</p><div class="card-action">Open lesson notes →</div></div></button>
+     <button class="card feature-card" onclick="showPage('mcq')"><div class="feature-icon">☑️</div><div><h3>Multiple-Choice Questions</h3><p>Choose A–D, submit your answers and read explanations.</p><div class="card-action">Start MCQ practice →</div></div></button>
+     <button class="card feature-card" onclick="showPage('tf')"><div class="feature-icon">⚖️</div><div><h3>True / False</h3><p>Check whether each statement is correct or incorrect.</p><div class="card-action">Practise True / False →</div></div></button>
+     <button class="card feature-card" onclick="showPage('short')"><div class="feature-icon">✍️</div><div><h3>Short-Answer Questions</h3><p>Write your own answers, then reveal model answers.</p><div class="card-action">Practise written answers →</div></div></button>
+    </div>
+    <div class="card progress-card"><div class="progress-row"><div><b>Unit 2 revision progress</b><div style="font-size:13px;color:#d6e8ee">Progress updates as you complete practice sections.</div></div><strong id="progressText">0%</strong></div><div class="progress-track"><div class="progress-fill" id="progressFill"></div></div></div>
+    <div class="grid">
+     <div class="card"><div class="kicker">Unit coverage</div><h3 style="color:var(--navy);margin:7px 0">2.3 – 2.6</h3><p class="sub">Scramble for Africa · Colonial Policies · Early African Resistance · Impacts of Colonial Rule</p></div>
+     <div class="card"><div class="kicker">How to study</div><h3 style="color:var(--navy);margin:7px 0">Understand first</h3><p class="sub">Keep the original English terms in your memory. Afaan Oromoo is here to make the meaning clear.</p></div>
+    </div>
+   </section>
+   <section class="page" id="page-notes">
+    <div class="page-head"><div><div class="kicker">Lesson notes</div><h2>Bilingual Notes</h2><p class="sub">English textbook wording first · Afaan Oromoo explanation below.</p></div></div>
+    <div class="filters" id="noteFilters">
+     <button class="pill active" onclick="filterNotes('all',this)">All topics</button><button class="pill" onclick="filterNotes('2.3',this)">2.3 Scramble</button><button class="pill" onclick="filterNotes('2.4',this)">2.4 Administration</button><button class="pill" onclick="filterNotes('2.5',this)">2.5 Resistance</button><button class="pill" onclick="filterNotes('2.6',this)">2.6 Impacts</button>
+    </div>
+    <div class="section-list" id="notesList"></div>
+   </section>
+   <section class="page" id="page-mcq">
+    <div class="page-head"><div><div class="kicker">Knowledge check</div><h2>Multiple-Choice Questions</h2><p class="sub">Choose one answer for each question. Submit to see your score and explanations.</p></div></div>
+    <div id="mcqQuestions"></div>
+    <div class="action-row"><button class="small-btn" onclick="markMCQ()">Submit answers</button><button class="small-btn alt" onclick="resetMCQ()">Try again</button></div><div class="score" id="mcqScore">Your score will appear here.</div>
+   </section>
+   <section class="page" id="page-tf">
+    <div class="page-head"><div><div class="kicker">Quick revision</div><h2>True / False Questions</h2><p class="sub">Select True or False for every statement, then submit.</p></div></div>
+    <div class="card" id="tfQuestions"></div>
+    <div class="action-row"><button class="small-btn" onclick="markTF()">Submit answers</button><button class="small-btn alt" onclick="resetTF()">Try again</button></div><div class="score" id="tfScore">Your score will appear here.</div>
+   </section>
+   <section class="page" id="page-short">
+    <div class="page-head"><div><div class="kicker">Written practice</div><h2>Short-Answer Questions</h2><p class="sub">Try to answer from memory. Reveal the model answer only after writing yours.</p></div></div>
+    <div id="shortQuestions"></div>
+    <div class="action-row"><button class="small-btn" onclick="toggleAllModels()">Show / hide all model answers</button><button class="small-btn alt" onclick="clearShort()">Clear my answers</button></div>
+   </section>
+   <section class="page" id="page-review">
+    <div class="page-head"><div><div class="kicker">Final preparation</div><h2>Exam Checklist</h2><p class="sub">Tick each item when you can explain it without looking at the notes.</p></div></div>
+    <div class="card" id="checklist"></div>
+    <div class="callout"><b>Remember:</b> Use the textbook’s English terms in your examination answers. The Oromo explanations help you understand the concepts; they do not replace the textbook vocabulary.</div>
+   </section>
+   <div class="footer">GRADE 10 HISTORY · UNIT 2 · Built for focused revision</div>
+  </div>
+ </div>
+</section>
+</main>
+<script>
+const notes=[
+{unit:'2.3',title:'Scramble for Africa',en:'Before the 1880s, only 10% of Africa was ruled by foreign powers. Most of Africa was free and independent. The Scramble for Africa was the fierce rivalry and rapid colonial expansion of Europeans in Africa from the 1880s to the first decade of the 20th century.',om:'1880moota dura Afrikaa keessaa 10% qofa humnoota alagaa jalatti bulu ture. Harki caalaan Afrikaa bilisa ture. Scramble for Africa jechuun dorgommii cimaa fi babal’ina saffisaa Awurooppaanonni Afrikaa keessatti 1880moota irraa hanga jalqaba jaarraa 20ffaatti taasisan jechuudha.',check:'Define the Scramble for Africa.'},
+{unit:'2.3',title:'Why did Europeans want to colonize Africa?',en:'Main motives: exploiting rich African resources; searching for new markets; gaining power and influence; securing economic and political interests.',om:'Sababoonni ijoo: qabeenya uumamaa Afrikaa fayyadamuu; gabaa haaraa barbaaduu; aangoo fi dhiibbaa guddisuu; fedhii dinagdee fi siyaasaa isaanii tiksuu.',check:'What was the main economic motive for colonization?'},
+{unit:'2.3',title:'Berlin Conference: 1884–1885',en:'Held in Berlin, Germany, from 1884 to 1885. Led by German Chancellor Otto von Bismarck. Fourteen countries were represented. Africa was not invited or involved. Main goal: discuss the division of Africa among European colonial powers.',om:'Walgahiin Berliin bara 1884–1885 Berlin, Jarmanii keessatti gaggeeffame. Otto von Bismarck hooggane. Biyyoonni 14 hirmaatan. Afrikaaan hin affeeramne. Kaayyoon isaa Afrikaa humnoota kolonii Awurooppaa gidduutti qooduu ture.',check:'When and where was it held? Who led it?'},
+{unit:'2.3',title:'General Act of the Berlin Conference',en:'Participants agreed on the “General Act of the Conference”. It laid international guidelines for colonization and had 38 articles. The Berlin Conference marked the real beginning of colonization in Africa.',om:'Hirmaattonni “General Act of the Conference” irratti walii galan. Qajeelfama idil-addunyaa koloneeffannaaf kaa’e; keewwata 38 qaba ture. Walgahiin Berliin jalqaba qabatamaa koloneeffannaa Afrikaa ta’e.',check:'How many articles did the General Act contain?'},
+{unit:'2.3',title:'Main decisions of the Berlin Conference',en:'1. Principle of effective occupation. 2. Doctrine of the Sphere of Influence. 3. Recognition of the Congo Free State as the private property of King Leopold II. 4. Free navigation of the Niger and Congo rivers. The conference also resolved to end slavery in Africa.',om:'Murtiiwwan ijoo: Principle of effective occupation; Doctrine of the Sphere of Influence; Congo Free State qabeenya dhuunfaa King Leopold II ta’uu; lageen Niger fi Congo irratti imala bilisaa. Garbummaa dhaabuufis murteesse.',check:'Name four decisions of the Berlin Conference.'},
+{unit:'2.3',title:'Effective Occupation and Sphere of Influence',en:'Article 35: colonial powers had to make agreements with local leaders, fly their flag, establish an administration and maintain order. Article 34: a power taking possession of part of the African coast had to notify other signatory powers.',om:'Article 35: hoggantoota naannoo waliin waliigaluu, alaabaa ol kaasuu, bulchiinsa hundeessuu fi nageenya eeguu. Article 34: humni qarqara Afrikaa qabatu humnoota waliigaltee mallatteessan biroo beeksisuu qaba ture.',check:'What did effective occupation require?'},
+{unit:'2.3',title:'Colonial map and methods of colonization',en:'The textbook map identifies Belgian, British, French, German, Italian, Portuguese and Spanish colonial powers. Ethiopia and Liberia remained independent in the 1914 map. Europeans used fake treaties and force. The Wuchale Treaty between Ethiopia and Italy is given as an example of a fake or trickery treaty.',om:'Kaartaan humnoota Belgian, British, French, German, Italian, Portuguese fi Spanish agarsiisa. Itoophiyaa fi Liberia bara 1914 bilisa turan. Mala kolonii: waliigaltee sobaa fi humna. Fakkeenya: Wuchale Treaty Itoophiyaa fi Xaaliyaan gidduutti mallatteeffame.',check:'Name two independent countries and two methods of colonization.'},
+{unit:'2.3',title:'Why were Europeans successful in partitioning Africa?',en:'1. European military superiority: professional and well-trained armies. 2. Lack of cooperation and solidarity among Africans: Europeans used this weakness to their advantage.',om:'1. Caalmaa humna waraanaa Awurooppaa: loltoota ogummaa fi leenjii gaarii qaban. 2. Tokkummaa fi tumsa Afrikaanotaa dhabuu: Awurooppaanonni hanqina kana fayyadaman.',check:'State the two main reasons.'},
+{unit:'2.4',title:'Colonial Policies and Administration',en:'Four methods: Company rule; Direct rule and assimilation; Indirect rule; Settler rule.',om:'Sirnoota bulchiinsa kolonii afur: Company rule; Direct rule and assimilation; Indirect rule; Settler rule.',check:'List the four methods.'},
+{unit:'2.4',title:'Company Rule',en:'European nations allowed companies to administer large African territories. Companies were formed by businessmen interested in exploiting natural resources. Example: British South Africa Company (B.S.A.C.), formed in 1887 and governed territories until 1924. It failed because of shortage of finance and opposition from Africans and missionaries.',om:'Biyyoonni Awurooppaa dhaabbileen daldalaa lafa Afrikaa bulchan hayyaman. B.S.A.C. bara 1887 hundeeffamee hanga 1924tti bulche. Hanqina maallaqaa fi mormii Afrikaanotaa fi missionaries irraa kan ka’e kufe.',check:'Give one example and two reasons for failure.'},
+{unit:'2.4',title:'Direct Rule and Assimilation',en:'Direct rule: African indigenous rulers and local governments were removed and replaced by European personnel. African chiefs were assigned lower administrative roles. Assimilation extended French language, institutions, laws and customs; Africans receiving French education could have a chance of becoming French.',om:'Direct rule keessatti bulchitoonni Afrikaa aangoo irraa kaafamanii hojjettoota Awurooppaan bakka buufaman. Assimilation keessatti afaan, dhaabbilee, seeraa fi aadaa Faransaay babal’isuun Afrikaanota aadaa Faransaayitti makuu yaadame.',check:'What happened to indigenous rulers under direct rule?'},
+{unit:'2.4',title:'Assimilation and Association',en:'Assimilation emphasized the inherent superiority of French culture and extended French language, institutions, laws and customs. Association was the opposite idea; it emphasized cooperation between rulers and ruled, not identity and merging.',om:'Assimilation aadaa Faransaay caala jedhee ilaala; afaan, seeraa fi aadaa Faransaay babal’isa. Association immoo faallaa isaa; bulchitootaa fi bulfamtoota gidduutti tumsa irratti xiyyeeffata.',check:'Differentiate assimilation from association.'},
+{unit:'2.4',title:'Indirect Rule',en:'The architect of British Indirect Rule was Frederick Lugard. He used it in Nigeria and British East Africa. Indigenous African rulers were used within colonial administration. Lugard explained it in The Dual Mandate in British Tropical Africa (1922). It was considered cheap and effective and reduced African resistance.',om:'Frederick Lugard qopheessaa Indirect Rule Ingilizii ture. Naayijeeriyaa fi British East Africa keessatti fayyadame. Bulchitoonni Afrikaa sirna kolonii keessatti itti fayyadaman. Kitaaba isaa bara 1922 maxxanse.',check:'Who was the architect of British Indirect Rule?'},
+{unit:'2.4',title:'Settler Rule',en:'Europeans settled in Africa, often displacing indigenous Africans. Fertile lands of African peasants were taken and given to white settlers. It was practiced in South Africa, Rhodesias, Angola, Mozambique, South West Africa, Kenya and Algeria. Africans became labourers and landless tenants.',om:'Awurooppaanonni Afrikaa keessa qubatanii uummata dhalootaa buqqisan. Lafa qonnaan bultoota Afrikaa irraa fudhatanii qubataa adii kennan. Afrikaanonni hojjettoota fi kireeffattoota lafa malee ta’an.',check:'What happened to African land under settler rule?'},
+{unit:'2.4',title:'Cecil Rhodes and Rhodes Colossus',en:'Cecil Rhodes went to South Africa in 1871. By 1889, he controlled 90% of the world’s diamond production and dominated the gold market. He served as prime minister of the British Cape Colony from 1890–1896 and extended British control to other parts of Africa.',om:'Cecil Rhodes bara 1871 gara South Africa deeme. Bara 1889tti oomisha daayimandii addunyaa keessaa 90% to’ate jedhama. 1890–1896tti ministira muummee British Cape Colony ture; to’annoo Ingilizii babal’ise.',check:'What does the Rhodes Colossus cartoon symbolize?'},
+{unit:'2.5',title:'Early African Resistance Movements',en:'African responses included armed and nonviolent resistance. Nonviolent forms included indigenous press, trade unionism, organized religion, associations, literary and art forms, and mass migrations. Early resistance stage: about 1880–1914.',om:'Diddaan hidhannoo fi nagaa jira ture. Diddaan nagaa miidiyaa biyya keessaa, gamtaa hojjettootaa, amantii gurmaa’e, waldaalee, ogbarruu, aartii fi godaansa uummataa of keessatti qabata.',check:'Name two forms of nonviolent resistance.'},
+{unit:'2.5',title:'West Africa: Ahmadu Seku and Samori Toure',en:'Ahmadu Seku: prominent leader of the Tukulor Empire; resisted French rule from the 1830s to 1845; initially preferred diplomacy; was defeated and exiled to Sokoto. Samori Toure (c. 1830–1900): Muslim leader in the Mandinka Empire; resisted French expansion from 1882 to 1898; captured in 1900 and exiled to Gabon.',om:'Ahmadu Seku hoogganaa Tukulor Empire ture; Faransaay bara 1830moota–1845 morme; Sokotootti ari’ame. Samori Toure hoogganaa Mandinka ture; Faransaay 1882–1898 morme; bara 1900 qabamee Gabon geeffame.',check:'When was Samori Toure captured?'},
+{unit:'2.5',title:'West Africa: The Asante',en:'The Asante kingdom was led by Asantehene (King) Prempe. British colonial expansion faced Asante opposition in Ghana (Gold Coast). The British established the Gold Coast colony over all Ghana in 1900. They used divide and rule, superior weapons and recruited African troops.',om:'Mootummaan Asante Asantehene Prempeen hoogganama ture. Ingilizoonni Gold Coast keessatti mormii argatan; bara 1900 Ghana irratti kolonii isaanii hundeessan. Divide and rule fi meeshaa waraanaa caalmaa qabu fayyadaman.',check:'Who led the Asante kingdom?'},
+{unit:'2.5',title:'East Africa: Maji-Maji Uprising (1905–1907)',en:'The Maji-Maji Uprising in Tanganyika challenged German colonial rule from 1905 to 1907. Causes: high taxation and forced labour. About 20 ethnic groups became involved. It was spontaneous, with no previous planning and central leadership. The Germans used a scorched-earth policy and crushed it.',om:'Maji-Maji Tanganyika keessatti bara 1905–1907 Jarmanii irratti ka’e. Sababoonni isaa gibira olaanaa fi hojii dirqamaa. Gareewwan sabaa gara 20 hirmaatan. Karoora duraa fi hooggansa giddugaleessaa hin qabu ture.',check:'Give the dates and two causes.'},
+{unit:'2.5',title:'South Africa: Herero and Nama Resistance',en:'In 1904, the Herero people rebelled under Samuel Maharero. In 1905, the Nama people rebelled under Hendrik Witbooi. Both uprisings were crushed by the Germans.',om:'Bara 1904 Herero Samuel Mahareroen durfamu ka’e. Bara 1905 Nama Hendrik Witbooiin durfamu ka’e. Diddaan lamaan Jarmaniin injifataman.',check:'Match Samuel Maharero and Hendrik Witbooi with their people.'},
+{unit:'2.5',title:'North Africa: Urabi Pasha',en:'After the Suez Canal opened in 1869, Britain and France struggled to influence Egypt. In 1881 Egyptians revolted against imperialist domination, led by Colonel Urabi Pasha. In 1882 British forces defeated the revolt; Egypt became a British colony.',om:'Suez Canal bara 1869 baname. Bara 1881 uummanni Masrii Urabi Pasha hoogganamuun morme. Bara 1882 Ingilizoonni diddaa injifatanii Masrii kolonii godhatan.',check:'Who led the Egyptian resistance in 1881?'},
+{unit:'2.5',title:'Why did early resistance movements fail?',en:'Important weaknesses: lack of effective organization and central leadership in some movements; lack of unity, cooperation and solidarity among Africans; European superior weapons and professional, well-trained armies; some movements were spontaneous and poorly coordinated.',om:'Sababoonni kufaatii: gurmaa’ina fi hooggansa giddugaleessaa dhabuu; tokkummaa fi tumsa Afrikaanotaa dhabuu; meeshaa waraanaa fi loltoota Awurooppaa caalmaa qabaachuu; sochii tokko tokko tasaa fi qindoomina malee ka’uu.',check:'Mention three reasons for failure.'},
+{unit:'2.6',title:'Impacts of Colonial Rule on Africa',en:'The textbook groups impacts into three categories: political, economic and social.',om:'Kitaabni dhiibbaa kolonii gosa sadiitti qooda: siyaasaa, dinagdee fi hawaasummaa.',check:'Name the three categories.'},
+{unit:'2.6',title:'Political Impacts',en:'Africans lost independence and freedom; indigenous administrations were destroyed; Europeans created artificial boundaries without local approval; these boundaries caused conflicts after independence; some groups were joined together and others divided.',om:'Afrikaanonni birmadummaa dhaban; bulchiinsi dhalootaa diigame; daangaan namtolchee hayyama hawaasaa malee murtaa’e; kun walitti bu’iinsa fide; gareewwan tokko tokko walitti makaman, kaan qoodaman.',check:'How did artificial boundaries affect Africa?'},
+{unit:'2.6',title:'Economic Impacts',en:'Africa remained a supplier of raw materials for Europe. Africans were not allowed or encouraged to manufacture. Natural resources were exploited; some indigenous technological skills and education were abandoned. Forests were cleared for timber and railway needs.',om:'Afrikaan meeshaalee dheedhii Awurooppaaf dhiyeessituu taate. Omishni warshaa hin jajjabeeffamne; qabeenyi uumamaa saamame; dandeettiin teeknooloojii aadaa tokko tokko dhiifame; bosonni cirame.',check:'Why did Africa remain a supplier of raw materials?'},
+{unit:'2.6',title:'Social Impacts and positive outcomes',en:'Social impacts: local development and ways of living were disrupted; communities were relocated for white settlement and large-scale farming; diseases were introduced; Rinderpest affected livestock. Positive outcomes mentioned: tribal wars ended in some areas, modern ideas were introduced, and roads and railways were built to transport raw materials to ports.',om:'Koloneeffannaan jireenya hawaasaa jeeqe; hawaasni buqqa’e; dhukkuboonni dhufan; Rinderpest horii miidhe. Bu’aawwan gaarii kitaabni kaase: waraanni gosaa naannolee tokko tokko keessatti dhaabbate; yaadawwan ammayyaa dhufan; daandii fi baaburri ijaarame.',check:'Give two social impacts and two positive outcomes mentioned.'}
+];
+const mcqs=[
+{q:'What was the main goal of the Berlin Conference?',o:['To establish democratic governments in Africa','To discuss the division of Africa among European colonial powers','To invite African leaders to govern Europe','To end all European trade'],a:1,e:'The textbook says the main goal was to discuss dividing Africa among European colonial powers.'},
+{q:'Who led the Berlin Conference?',o:['Frederick Lugard','Cecil Rhodes','Otto von Bismarck','King Prempe'],a:2,e:'The German Chancellor Otto von Bismarck led the conference.'},
+{q:'How many countries were represented at the Berlin Conference?',o:['10','12','14','38'],a:2,e:'The textbook states that fourteen countries were represented.'},
+{q:'Which two African countries remained independent in the 1914 map?',o:['Ethiopia and Liberia','Ghana and Kenya','Egypt and Algeria','Nigeria and Uganda'],a:0,e:'The textbook map notes Ethiopia and Liberia as independent.'},
+{q:'Which company is given as an example of Company Rule?',o:['British East African Company','British South Africa Company (B.S.A.C.)','French Congo Company','Niger Company'],a:1,e:'The textbook gives the British South Africa Company (B.S.A.C.) as its example.'},
+{q:'Who was the architect of British Indirect Rule?',o:['Samori Toure','Urabi Pasha','Frederick Lugard','Cecil Rhodes'],a:2,e:'Frederick Lugard was the architect of British Indirect Rule.'},
+{q:'Which policy emphasized French language, institutions, laws and customs?',o:['Settler rule','Assimilation','Indirect rule','Company rule'],a:1,e:'Assimilation extended French language, institutions, laws and customs.'},
+{q:'The Maji-Maji Uprising took place in:',o:['Egypt, 1881–1882','Tanganyika, 1905–1907','Ghana, 1900','South Africa, 1904'],a:1,e:'The Maji-Maji Uprising challenged German rule in Tanganyika from 1905 to 1907.'},
+{q:'Who led the Egyptian resistance in 1881?',o:['Colonel Urabi Pasha','Hendrik Witbooi','Samuel Maharero','Asantehene Prempe'],a:0,e:'Colonel Urabi Pasha led the Egyptian revolt against imperialist domination.'},
+{q:'Which of the following is an economic impact of colonial rule?',o:['Artificial boundaries','Loss of independence','Africa remained a supplier of raw materials','Communities were relocated'],a:2,e:'The textbook says Africa remained a supplier of raw materials for Europe.'},
+{q:'Which pair correctly matches the resistance leaders?',o:['Samuel Maharero – Nama','Hendrik Witbooi – Herero','Samuel Maharero – Herero','Urabi Pasha – Asante'],a:2,e:'Samuel Maharero led the Herero rebellion in 1904; Hendrik Witbooi led the Nama rebellion in 1905.'},
+{q:'What were the two main reasons for European success in partitioning Africa?',o:['African unity and African weapons','European military superiority and lack of African solidarity','African industrialization and trade','The Berlin Conference and African invitation'],a:1,e:'The textbook identifies European military superiority and lack of African cooperation and solidarity.'}
+];
+const tfs=[
+{q:'The Berlin Conference was held from 1884 to 1885.',a:true,e:'Correct. It was held in Berlin, Germany, from 1884 to 1885.'},
+{q:'Africa was invited to participate in the Berlin Conference.',a:false,e:'Africa was not invited or involved in the conference.'},
+{q:'The General Act of the Berlin Conference had 38 articles.',a:true,e:'The textbook states that it had 38 articles.'},
+{q:'The British colonial policy favored direct rule rather than indirect rule.',a:false,e:'The British are associated with Indirect Rule; Frederick Lugard was its architect.'},
+{q:'Under direct rule, indigenous African rulers were removed and replaced by European personnel.',a:true,e:'That is the textbook description of Direct Rule.'},
+{q:'The architect of British Indirect Rule was Frederick Lugard.',a:true,e:'Frederick Lugard was the architect of British Indirect Rule.'},
+{q:'The Maji-Maji Uprising took place in Tanganyika from 1905 to 1907.',a:true,e:'Correct. The uprising challenged German colonial rule in Tanganyika.'},
+{q:'The Herero rebellion was led by Hendrik Witbooi.',a:false,e:'Samuel Maharero led the Herero rebellion. Hendrik Witbooi led the Nama rebellion.'},
+{q:'Colonial rule caused Africa to remain a supplier of raw materials for Europe.',a:true,e:'This is listed under the economic impacts of colonialism.'},
+{q:'Colonialism had only political impacts and no social or economic impacts.',a:false,e:'The textbook discusses political, economic and social impacts.'}
+];
+const shorts=[
+{q:'Define the Scramble for Africa.',a:'The Scramble for Africa was the fierce rivalry and rapid colonial expansion of Europeans in Africa from the 1880s to the first decade of the 20th century.'},
+{q:'State four main decisions of the Berlin Conference.',a:'Principle of effective occupation; Doctrine of the Sphere of Influence; recognition of the Congo Free State as King Leopold II’s private property; free navigation of the Niger and Congo rivers.'},
+{q:'List the four methods of colonial administration.',a:'Company rule; Direct rule and assimilation; Indirect rule; Settler rule.'},
+{q:'Explain the difference between Assimilation and Association.',a:'Assimilation extended French language, institutions, laws and customs and emphasized French cultural superiority. Association emphasized cooperation between rulers and ruled, not identity and merging.'},
+{q:'Give two causes of the Maji-Maji Uprising.',a:'High taxation and forced labour.'},
+{q:'Why did early African resistance movements fail? Give three reasons.',a:'Lack of effective organization and central leadership; lack of unity, cooperation and solidarity among Africans; European superior weapons and professional, well-trained armies; some movements were spontaneous and poorly coordinated.'},
+{q:'Explain briefly the economic consequences of colonialism in Africa.',a:'Africa remained a supplier of raw materials for Europe; Africans were not encouraged to manufacture; natural resources were exploited; some indigenous technological skills and education were abandoned; forests were cleared for timber and railway needs.'},
+{q:'Name the three categories of impacts of colonial rule.',a:'Political impacts, economic impacts and social impacts.'},
+{q:'Who led the Herero and Nama rebellions?',a:'Samuel Maharero led the Herero rebellion in 1904. Hendrik Witbooi led the Nama rebellion in 1905.'},
+{q:'What were the two main reasons for European success in partitioning Africa according to the textbook?',a:'European military superiority and lack of cooperation and solidarity among Africans.'}
+];
+function enterApp(target='dashboard'){document.getElementById('welcome').style.display='none';document.getElementById('app').style.display='block';showPage(target);window.scrollTo(0,0)}
+function goHome(){document.getElementById('app').style.display='none';document.getElementById('welcome').style.display='grid';window.scrollTo(0,0)}
+function showPage(name,btn){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));let p=document.getElementById('page-'+name);if(p)p.classList.add('active');document.querySelectorAll('.nav-btn').forEach(b=>b.classList.toggle('active',b.dataset.page===name));if(btn&&btn.dataset.page)btn.classList.add('active');window.scrollTo({top:0,behavior:'smooth'})}
+function renderNotes(filter='all'){let arr=notes.filter(n=>filter==='all'||n.unit===filter);document.getElementById('notesList').innerHTML=arr.map(n=>`<article class="card topic-card"><div class="topic-top"><h3>${n.title}</h3><span class="tag">${n.unit}</span></div><div class="topic-body"><div class="lang-block"><div class="lang-title">English · Textbook key points</div><p>${n.en}</p></div><div class="lang-block oromo"><div class="lang-title">Afaan Oromoo · Ibsa</div><p>${n.om}</p></div><div class="exam-check"><b>Exam check:</b> ${n.check}</div></div></article>`).join('')}
+function filterNotes(f,el){document.querySelectorAll('#noteFilters .pill').forEach(x=>x.classList.remove('active'));el.classList.add('active');renderNotes(f)}
+function renderMCQ(){document.getElementById('mcqQuestions').innerHTML=mcqs.map((q,i)=>`<article class="card question" id="mq${i}"><div class="q-top"><span>QUESTION ${i+1} / ${mcqs.length}</span><span class="tag">MCQ</span></div><h3>${q.q}</h3><div class="options">${q.o.map((o,j)=>`<button class="option" onclick="selectMCQ(${i},${j},this)"><span class="letter">${'ABCD'[j]}</span><span>${o}</span></button>`).join('')}</div><div class="feedback" id="mf${i}"></div></article>`).join('')}
+function selectMCQ(i,j,el){let box=document.querySelectorAll(`#mq${i} .option`);box.forEach(b=>b.classList.remove('selected'));el.classList.add('selected');el.dataset.choice=j}
+function markMCQ(){let score=0;mcqs.forEach((q,i)=>{let chosen=document.querySelector(`#mq${i} .option.selected`);let fb=document.getElementById('mf'+i);document.querySelectorAll(`#mq${i} .option`).forEach((b,j)=>{b.classList.remove('correct','wrong');if(j===q.a)b.classList.add('correct');if(b.classList.contains('selected')&&j!==q.a)b.classList.add('wrong')});if(chosen&&Number(chosen.dataset.choice)===q.a)score++;fb.className='feedback show '+(chosen&&Number(chosen.dataset.choice)===q.a?'good':'bad');fb.innerHTML=`<b>${chosen&&Number(chosen.dataset.choice)===q.a?'Correct!':'Correct answer: '+ 'ABCD'[q.a]}</b> ${q.e}`});document.getElementById('mcqScore').textContent=`Your score: ${score} / ${mcqs.length} (${Math.round(score/mcqs.length*100)}%)`;setProgress(1)}
+function resetMCQ(){renderMCQ();document.getElementById('mcqScore').textContent='Your score will appear here.'}
+function renderTF(){document.getElementById('tfQuestions').innerHTML=tfs.map((q,i)=>`<div class="tf-item" id="tf${i}"><div><div class="q-top">STATEMENT ${i+1}</div><div class="tf-statement">${q.q}</div><div class="feedback" id="tff${i}"></div></div><div class="tf-controls"><button onclick="chooseTF(${i},true,this)">TRUE</button><button onclick="chooseTF(${i},false,this)">FALSE</button></div></div>`).join('')}
+function chooseTF(i,v,el){let buttons=document.querySelectorAll(`#tf${i} .tf-controls button`);buttons.forEach(b=>b.classList.remove('chosen'));el.classList.add('chosen');document.getElementById('tf'+i).dataset.answer=v}
+function markTF(){let score=0;tfs.forEach((q,i)=>{let item=document.getElementById('tf'+i),v=item.dataset.answer;let ok=(v!==undefined&&String(q.a)===v);if(ok)score++;let fb=document.getElementById('tff'+i);fb.className='feedback show '+(ok?'good':'bad');fb.innerHTML=`<b>${ok?'Correct!':'Correct answer: '+(q.a?'True':'False')+'.'}</b> ${q.e}`});document.getElementById('tfScore').textContent=`Your score: ${score} / ${tfs.length} (${Math.round(score/tfs.length*100)}%)`;setProgress(2)}
+function resetTF(){renderTF();document.getElementById('tfScore').textContent='Your score will appear here.'}
+function renderShort(){document.getElementById('shortQuestions').innerHTML=shorts.map((q,i)=>`<article class="card short-item"><label for="sa${i}">${i+1}. ${q.q}</label><textarea id="sa${i}" placeholder="Write your answer here..."></textarea><div class="action-row"><button class="small-btn alt" onclick="toggleModel(${i})">Show model answer</button></div><div class="model" id="model${i}"><b>Model answer:</b> ${q.a}</div></article>`).join('')}
+function toggleModel(i){document.getElementById('model'+i).classList.toggle('show');setProgress(3)}
+function toggleAllModels(){let els=[...document.querySelectorAll('.model')],show=els.some(e=>!e.classList.contains('show'));els.forEach(e=>e.classList.toggle('show',show));setProgress(3)}
+function clearShort(){shorts.forEach((q,i)=>document.getElementById('sa'+i).value='');document.querySelectorAll('.model').forEach(e=>e.classList.remove('show'))}
+function renderChecklist(){let items=['Define the Scramble for Africa and state its time period.','Remember the Berlin Conference dates, place, leader and 14 participants.','Explain the General Act and its 38 articles.','Name the four main decisions of the Berlin Conference.','List the four colonial administration methods.','Differentiate Direct Rule, Indirect Rule, Assimilation and Association.','Remember Frederick Lugard and Cecil Rhodes.','Identify Ahmadu Seku, Samori Toure, Asantehene Prempe and Urabi Pasha.','Remember Maji-Maji (1905–1907), Herero (1904) and Nama (1905).','Explain why early African resistance movements failed.','Explain political, economic and social impacts of colonial rule.'];document.getElementById('checklist').innerHTML=items.map((x,i)=>`<label style="display:flex;gap:12px;align-items:flex-start;padding:12px 3px;border-bottom:1px solid var(--line);font-weight:650;color:#35485c"><input type="checkbox" onchange="updateChecklist()" style="margin-top:6px;accent-color:#087f8c;width:17px;height:17px"><span>${x}</span></label>`).join('')}
+function updateChecklist(){let all=[...document.querySelectorAll('#checklist input')],done=all.filter(x=>x.checked).length;document.getElementById('progressText').textContent=Math.round(done/all.length*100)+'%';document.getElementById('progressFill').style.width=(done/all.length*100)+'%'}
+function setProgress(n){let p=Math.max(Number(document.getElementById('progressText').textContent.replace('%',''))||0,n===1?30:n===2?55:75);document.getElementById('progressText').textContent=p+'%';document.getElementById('progressFill').style.width=p+'%'}
+renderNotes();renderMCQ();renderTF();renderShort();renderChecklist();
+</script>
+</body>
+  </html>
